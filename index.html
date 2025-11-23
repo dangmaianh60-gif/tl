@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Thallium (Tl)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#0d0a1f,#1a1450,#2e2c8a,#0d0a1f);
+    background-size:300% 300%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    padding-bottom:60px;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    margin-top:30px;
+    font-size:42px;
+    text-shadow:0 0 18px #ffd86f;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 25px rgba(255,215,111,0.25);
+    backdrop-filter:blur(10px);
+}
+.section-title{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#ffe5a3;
+    text-shadow:0 0 8px #fff1c3;
+}
+
+/* Atom */
+.atom-container{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.atom{
+    position:relative;
+    width:580px;
+    height:580px;
+}
+.nucleus{
+    position:absolute;
+    width:160px;height:160px;
+    background:#ffe5a3;
+    color:black;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 0 25px #fff7c5;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+.electron{
+    width:17px;height:17px;
+    background:#fff0b3;
+    border-radius:50%;
+    position:absolute;
+    top:-8px;left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 10px #fff7c5;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.orbit.k{width:180px;height:180px;top:200px;left:200px;animation-duration:4s;}
+.orbit.l{width:280px;height:280px;top:150px;left:150px;animation-duration:6s;}
+.orbit.m{width:380px;height:380px;top:100px;left:100px;animation-duration:8s;}
+.orbit.n{width:480px;height:480px;top:50px;left:50px;animation-duration:10s;}
+.orbit.o{width:580px;height:580px;top:0px;left:0px;animation-duration:12s;}
+</style>
+</head>
+
+<body>
+
+<h1>Nguyên tố Thallium (Tl)</h1>
+
+<!-- Thông tin cơ bản -->
+<div class="card">
+<div class="section-title">Thông tin cơ bản</div>
+<p><b>Kí hiệu:</b> Tl</p>
+<p><b>Tên tiếng Việt:</b> Thal</p>
+<p><b>Tên tiếng Anh:</b> Thallium</p>
+<p><b>Phiên âm:</b> /ˈθæliəm/</p>
+<p><b>Số hiệu nguyên tử:</b> 81</p>
+<p><b>Nguyên tử khối:</b> 204.38</p>
+<p><b>Độ âm điện:</b> 1.62</p>
+<p><b>Nhóm:</b> IIIA (13)</p>
+<p><b>Chu kì:</b> 6</p>
+<p><b>Cấu hình electron:</b> [Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹</p>
+<p><b>Số oxi hóa:</b> +1, +3</p>
+</div>
+
+<!-- Phát âm -->
+<div class="card">
+<div class="section-title">Phát âm</div>
+<button onclick="speak('Thallium','en-GB')">Anh - UK</button>
+<button onclick="speak('Thallium','en-US')">Anh - US</button>
+<button onclick="speak('Thal','vi-VN')">Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text,lang){
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    speechSynthesis.speak(u);
+}
+</script>
+
+<!-- Electron Model -->
+<div class="card">
+<div class="section-title">Mô hình nguyên tử — Electron động</div>
+
+<div class="atom-container">
+<div class="atom">
+
+<div class="nucleus">Tl<br>Z=81</div>
+
+<!-- K -->
+<div class="orbit k">
+<script>
+let K=document.currentScript.parentNode;
+for(let i=0;i<2;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*180}deg) translateX(90px)`;
+    K.appendChild(e);
+}
+</script>
+</div>
+
+<!-- L (8e) -->
+<div class="orbit l">
+<script>
+let L=document.currentScript.parentNode;
+for(let i=0;i<8;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*45}deg) translateX(140px)`;
+    L.appendChild(e);
+}
+</script>
+</div>
+
+<!-- M (18e) -->
+<div class="orbit m">
+<script>
+let M=document.currentScript.parentNode;
+for(let i=0;i<18;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*20}deg) translateX(190px)`;
+    M.appendChild(e);
+}
+</script>
+</div>
+
+<!-- N (32e) -->
+<div class="orbit n">
+<script>
+let N=document.currentScript.parentNode;
+for(let i=0;i<32;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*(360/32)}deg) translateX(240px)`;
+    N.appendChild(e);
+}
+</script>
+</div>
+
+<!-- O (18e) -->
+<div class="orbit o">
+<script>
+let O=document.currentScript.parentNode;
+for(let i=0;i<18;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*20}deg) translateX(290px)`;
+    O.appendChild(e);
+}
+</script>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Tính chất vật lí -->
+<div class="card">
+<div class="section-title">Tính chất vật lí</div>
+<ul>
+<li>Kim loại mềm, màu trắng bạc, dễ dát mỏng.</li>
+<li>Nhiệt độ nóng chảy: 304°C.</li>
+<li>Dẫn điện và dẫn nhiệt tốt.</li>
+<li>Hấp thụ không khí tạo lớp oxit mỏng.</li>
+</ul>
+</div>
+
+<!-- Tính chất hóa học -->
+<div class="card">
+<div class="section-title">Tính chất hóa học</div>
+<ul>
+<li>Tác dụng với axit:  
+2Tl + 6HCl → 2TlCl₃ + 3H₂</li>
+<li>Tác dụng với oxi:  
+4Tl + 3O₂ → 2Tl₂O₃</li>
+<li>Tác dụng với halogen:  
+2Tl + 3Cl₂ → 2TlCl₃</li>
+<li>Tác dụng với kiềm nóng:  
+2Tl + 2NaOH + 2H₂O → 2Na[Tl(OH)₄] + H₂</li>
+</ul>
+</div>
+
+<!-- Ứng dụng -->
+<div class="card">
+<div class="section-title">Ứng dụng</div>
+<ul>
+<li>Dùng trong hợp kim hàn thấp điểm nóng chảy.</li>
+<li>Dùng trong ống điện tử, bán dẫn.</li>
+<li>Ứng dụng trong kính đặc biệt và y học (ít dùng vì độc).</li>
+<li>Điều chế hợp chất Tl⁺ và Tl³⁺ trong phòng thí nghiệm.</li>
+</ul>
+</div>
+
+<!-- PTHH -->
+<div class="card">
+<div class="section-title">Phương trình hóa học tiêu biểu</div>
+<ul>
+<li>2Tl + 6HCl → 2TlCl₃ + 3H₂</li>
+<li>4Tl + 3O₂ → 2Tl₂O₃</li>
+<li>2Tl + 3Cl₂ → 2TlCl₃</li>
+</ul>
+</div>
+
+</body>
+</html>
